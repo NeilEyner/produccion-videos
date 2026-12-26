@@ -86,7 +86,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 1.25rem;
     }
 
@@ -100,7 +100,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 175px;
+      min-height: 155px;
       box-shadow: var(--shadow);
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
       cursor: pointer;
@@ -154,21 +154,13 @@
     }
 
     .card-title {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: #0f172a;
-      margin-bottom: 0.35rem;
-    }
-
-    .card-file {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.4;
-      word-break: break-word;
     }
 
     .card-footer {
-      margin-top: 1.1rem;
+      margin-top: 1.2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -186,16 +178,14 @@
     }
 
     /* Paleta pastel por sesión */
-    .p1  { --soft: #ffe4e6; --accent: #fda4af; --accent-border: #fecdd3; --icon-color: #be123c; }
-    .p2  { --soft: #ffedd5; --accent: #fdba74; --accent-border: #fed7aa; --icon-color: #c2410c; }
-    .p3  { --soft: #fef9c3; --accent: #fde047; --accent-border: #fef08a; --icon-color: #a16207; }
-    .p4  { --soft: #dcfce7; --accent: #86efac; --accent-border: #bbf7d0; --icon-color: #15803d; }
-    .p5  { --soft: #ccfbf1; --accent: #5eead4; --accent-border: #99f6e4; --icon-color: #0f766e; }
-    .p6  { --soft: #e0f2fe; --accent: #7dd3fc; --accent-border: #bae6fd; --icon-color: #0369a1; }
-    .p7  { --soft: #e0e7ff; --accent: #a5b4fc; --accent-border: #c7d2fe; --icon-color: #4338ca; }
-    .p8  { --soft: #ede9fe; --accent: #c4b5fd; --accent-border: #ddd6fe; --icon-color: #6d28d9; }
-    .p9  { --soft: #fae8ff; --accent: #f0abfc; --accent-border: #f5d0fe; --icon-color: #a21caf; }
-    .p10 { --soft: #fce7f3; --accent: #f9a8d4; --accent-border: #fbcfe8; --icon-color: #be185d; }
+    .p1 { --soft: #ffe4e6; --accent: #fda4af; --accent-border: #fecdd3; --icon-color: #be123c; }
+    .p2 { --soft: #ffedd5; --accent: #fdba74; --accent-border: #fed7aa; --icon-color: #c2410c; }
+    .p3 { --soft: #fef9c3; --accent: #fde047; --accent-border: #fef08a; --icon-color: #a16207; }
+    .p4 { --soft: #dcfce7; --accent: #86efac; --accent-border: #bbf7d0; --icon-color: #15803d; }
+    .p5 { --soft: #ccfbf1; --accent: #5eead4; --accent-border: #99f6e4; --icon-color: #0f766e; }
+    .p6 { --soft: #e0f2fe; --accent: #7dd3fc; --accent-border: #bae6fd; --icon-color: #0369a1; }
+    .p7 { --soft: #e0e7ff; --accent: #a5b4fc; --accent-border: #c7d2fe; --icon-color: #4338ca; }
+    .p8 { --soft: #ede9fe; --accent: #c4b5fd; --accent-border: #ddd6fe; --icon-color: #6d28d9; }
 
     /* Modal de Próximamente disponible */
     .modal-backdrop {
@@ -295,7 +285,7 @@
           <rect x="2" y="4" width="20" height="16" rx="2"/>
           <path d="m10 9 5 3-5 3V9z"/>
         </svg>
-        Guías Interactivas · 10 Sesiones
+        Guías Interactivas · 8 Sesiones
       </div>
       <h1>PRODUCCIÓN DE VIDEOS EDUCATIVOS CON INTELIGENCIA ARTIFICIAL</h1>
       <p class="subtitle">Selecciona una sesión para abrir su guía interactiva.</p>
@@ -341,11 +331,7 @@
       // 07 - Video
       `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>`,
       // 08 - Sliders
-      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>`,
-      // 09 - Layers
-      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
-      // 10 - Award
-      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`
+      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>`
     ];
 
     const arrowIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
@@ -398,7 +384,7 @@
       }
     }
 
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 8; i++) {
       const num = String(i).padStart(2, '0');
       const fileName = `Guia Sesion ${num} interactiva.html`;
 
@@ -409,10 +395,9 @@
         <div>
           <div class="card-top">
             <div class="icon-box">${icons[i - 1]}</div>
-            <span class="session-num">${num} / 10</span>
+            <span class="session-num">${num} / 08</span>
           </div>
           <div class="card-title">Sesión ${num}</div>
-          <div class="card-file">${fileName}</div>
         </div>
         <div class="card-footer">
           <span>Abrir guía</span>
