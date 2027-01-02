@@ -35,7 +35,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 2.5rem 1.25rem 3rem;
+      padding: 2.5rem 1.25rem 3.5rem;
     }
 
     .container {
@@ -47,7 +47,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 2.75rem;
+      margin-bottom: 2.5rem;
     }
 
     .badge {
@@ -79,14 +79,42 @@
     .subtitle {
       color: var(--muted);
       font-size: 1rem;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       line-height: 1.5;
     }
 
+    .section-block + .section-block {
+      margin-top: 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+
+    .section-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 1.25rem;
     }
 
@@ -100,9 +128,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 155px;
+      min-height: 158px;
       box-shadow: var(--shadow);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
       cursor: pointer;
       position: relative;
       overflow: hidden;
@@ -126,11 +154,16 @@
       transform: translateY(-2px);
     }
 
+    .card.is-missing {
+      opacity: 0.78;
+    }
+
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 1rem;
+      gap: 0.5rem;
     }
 
     .icon-box {
@@ -141,26 +174,29 @@
       place-items: center;
       background: var(--soft, #f1f5f9);
       color: var(--icon-color, #334155);
+      flex-shrink: 0;
     }
 
-    .session-num {
-      font-size: 0.78rem;
+    .pill {
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--icon-color, #475569);
       background: var(--soft, #f1f5f9);
       padding: 0.3rem 0.65rem;
       border-radius: 999px;
       letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
     .card-title {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: #0f172a;
+      line-height: 1.3;
     }
 
     .card-footer {
-      margin-top: 1.2rem;
+      margin-top: 1.15rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -171,13 +207,15 @@
 
     .card-footer svg {
       transition: transform 0.2s ease;
+      flex-shrink: 0;
     }
 
     .card:hover .card-footer svg {
       transform: translateX(4px);
     }
 
-    /* Paleta pastel por sesión */
+    /* Paleta pastel */
+    .p0 { --soft: #f1f5f9; --accent: #94a3b8; --accent-border: #cbd5e1; --icon-color: #334155; }
     .p1 { --soft: #ffe4e6; --accent: #fda4af; --accent-border: #fecdd3; --icon-color: #be123c; }
     .p2 { --soft: #ffedd5; --accent: #fdba74; --accent-border: #fed7aa; --icon-color: #c2410c; }
     .p3 { --soft: #fef9c3; --accent: #fde047; --accent-border: #fef08a; --icon-color: #a16207; }
@@ -186,8 +224,12 @@
     .p6 { --soft: #e0f2fe; --accent: #7dd3fc; --accent-border: #bae6fd; --icon-color: #0369a1; }
     .p7 { --soft: #e0e7ff; --accent: #a5b4fc; --accent-border: #c7d2fe; --icon-color: #4338ca; }
     .p8 { --soft: #ede9fe; --accent: #c4b5fd; --accent-border: #ddd6fe; --icon-color: #6d28d9; }
+    .t1 { --soft: #fef3c7; --accent: #f59e0b; --accent-border: #fde68a; --icon-color: #b45309; }
+    .t2 { --soft: #fce7f3; --accent: #f472b6; --accent-border: #fbcfe8; --icon-color: #be185d; }
+    .t3 { --soft: #dbeafe; --accent: #60a5fa; --accent-border: #bfdbfe; --icon-color: #1d4ed8; }
+    .t4 { --soft: #d1fae5; --accent: #34d399; --accent-border: #a7f3d0; --icon-color: #047857; }
 
-    /* Modal de Próximamente disponible */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -208,7 +250,7 @@
       background: #ffffff;
       border-radius: 22px;
       padding: 2rem 1.75rem 1.6rem;
-      max-width: 400px;
+      max-width: 420px;
       width: 100%;
       text-align: center;
       box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
@@ -243,7 +285,19 @@
       font-size: 0.94rem;
       color: var(--muted);
       line-height: 1.5;
-      margin-bottom: 1.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .modal-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.45rem 0.7rem;
+      margin-bottom: 1.35rem;
+      word-break: break-all;
     }
 
     .modal button {
@@ -285,13 +339,27 @@
           <rect x="2" y="4" width="20" height="16" rx="2"/>
           <path d="m10 9 5 3-5 3V9z"/>
         </svg>
-        Guías Interactivas · 8 Sesiones
+        Guías Interactivas · Intro + 8 Sesiones
       </div>
       <h1>PRODUCCIÓN DE VIDEOS EDUCATIVOS CON INTELIGENCIA ARTIFICIAL</h1>
-      <p class="subtitle">Selecciona una sesión para abrir su guía interactiva.</p>
+      <p class="subtitle">Selecciona una guía o herramienta para abrir su recurso disponible en el repositorio.</p>
     </header>
 
-    <main class="grid" id="sessionsGrid"></main>
+    <section class="section-block" aria-labelledby="sessionsHeading">
+      <div class="section-header">
+        <h2 class="section-title" id="sessionsHeading">Sesiones del curso</h2>
+        <span class="section-meta" id="sessionsStatus">Verificando archivos…</span>
+      </div>
+      <main class="grid" id="sessionsGrid"></main>
+    </section>
+
+    <section class="section-block" aria-labelledby="projectHeading">
+      <div class="section-header">
+        <h2 class="section-title" id="projectHeading">Para tu proyecto</h2>
+        <span class="section-meta" id="projectStatus">Verificando archivos…</span>
+      </div>
+      <div class="grid" id="projectGrid"></div>
+    </section>
   </div>
 
   <!-- Modal -->
@@ -303,46 +371,67 @@
           <polyline points="12 6 12 12 16 14"/>
         </svg>
       </div>
-      <h2 id="modalTitle">Próximamente disponible</h2>
-      <p id="modalText">La guía interactiva de esta sesión aún no está disponible.</p>
+      <h2 id="modalTitle">No disponible</h2>
+      <p id="modalText">Este recurso aún no está disponible en el repositorio.</p>
+      <div class="modal-file" id="modalFile"></div>
       <button type="button" id="modalClose">Entendido</button>
     </div>
   </div>
 
   <script>
-    // Si abres este index.html en local (file://), el navegador bloquea fetch().
-    // Agrega aquí los números de sesión que ya tienes listos en tu carpeta local.
-    // En GitHub Pages (https://), además verifica automáticamente si el archivo existe.
-    const sesionesLocalesDisponibles = [1];
-
-    const icons = [
-      // 01 - Play
-      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
-      // 02 - Book
-      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
-      // 03 - File Text
-      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
-      // 04 - Sparkles
-      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>`,
-      // 05 - Mic
-      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`,
-      // 06 - Image
-      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>`,
-      // 07 - Video
-      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>`,
-      // 08 - Sliders
-      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>`
+    // Solo se usa si abres index.html directamente desde disco (file://).
+    // En GitHub Pages / servidor HTTP la verificación es automática.
+    const archivosLocalesDisponibles = [
+      'Guia Sesion 01 interactiva.html'
     ];
+
+    const svgIcons = {
+      intro: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>`,
+      play: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+      book: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+      fileText: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+      sparkles: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>`,
+      mic: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`,
+      image: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>`,
+      video: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>`,
+      sliders: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>`,
+      script: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>`,
+      music: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`
+    };
 
     const arrowIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
 
-    const grid = document.getElementById('sessionsGrid');
+    const sessionItems = [
+      { title: 'Sesión Introductoria', pill: 'INTRO', palette: 'p0', icon: svgIcons.intro, file: 'Guia Sesion 00 interactiva.html' },
+      { title: 'Sesión 01', pill: '01 / 08', palette: 'p1', icon: svgIcons.play, file: 'Guia Sesion 01 interactiva.html' },
+      { title: 'Sesión 02', pill: '02 / 08', palette: 'p2', icon: svgIcons.book, file: 'Guia Sesion 02 interactiva.html' },
+      { title: 'Sesión 03', pill: '03 / 08', palette: 'p3', icon: svgIcons.fileText, file: 'Guia Sesion 03 interactiva.html' },
+      { title: 'Sesión 04', pill: '04 / 08', palette: 'p4', icon: svgIcons.sparkles, file: 'Guia Sesion 04 interactiva.html' },
+      { title: 'Sesión 05', pill: '05 / 08', palette: 'p5', icon: svgIcons.mic, file: 'Guia Sesion 05 interactiva.html' },
+      { title: 'Sesión 06', pill: '06 / 08', palette: 'p6', icon: svgIcons.image, file: 'Guia Sesion 06 interactiva.html' },
+      { title: 'Sesión 07', pill: '07 / 08', palette: 'p7', icon: svgIcons.video, file: 'Guia Sesion 07 interactiva.html' },
+      { title: 'Sesión 08', pill: '08 / 08', palette: 'p8', icon: svgIcons.sliders, file: 'Guia Sesion 08 interactiva.html' }
+    ];
+
+    const projectItems = [
+      { title: 'Generador de guion', pill: 'TOOL 01', palette: 't1', icon: svgIcons.script, file: 'Generador de guion.html' },
+      { title: 'Generador de imágenes', pill: 'TOOL 02', palette: 't2', icon: svgIcons.image, file: 'Generador de imagenes.html' },
+      { title: 'Generador de videos', pill: 'TOOL 03', palette: 't3', icon: svgIcons.video, file: 'Generador de videos.html' },
+      { title: 'Generador de audios y música', pill: 'TOOL 04', palette: 't4', icon: svgIcons.music, file: 'Generador de audios y musica.html' }
+    ];
+
+    const availabilityCache = new Map();
+
     const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
     const modalText = document.getElementById('modalText');
+    const modalFile = document.getElementById('modalFile');
     const modalClose = document.getElementById('modalClose');
 
-    function showModal(num) {
-      modalText.textContent = `La guía interactiva de la Sesión ${num} estará próximamente disponible.`;
+    function showUnavailableModal(title, fileName) {
+      modalTitle.textContent = 'No disponible';
+      modalText.textContent = `${title} aún no está disponible en el repositorio.`;
+      modalFile.textContent = fileName;
       modalBackdrop.classList.add('open');
     }
 
@@ -358,60 +447,98 @@
       if (e.key === 'Escape') hideModal();
     });
 
-    async function openSession(num, fileName) {
-      const encodedUrl = encodeURI(fileName);
+    async function checkFileExists(fileName) {
+      if (availabilityCache.has(fileName)) {
+        return availabilityCache.get(fileName);
+      }
 
-      // En local (file://) usamos la lista manual
       if (window.location.protocol === 'file:') {
-        if (sesionesLocalesDisponibles.includes(Number(num))) {
-          window.location.href = encodedUrl;
-        } else {
-          showModal(num);
-        }
-        return;
+        const exists = archivosLocalesDisponibles.includes(fileName);
+        availabilityCache.set(fileName, exists);
+        return exists;
       }
 
-      // En GitHub Pages / servidor HTTP verificamos si el archivo existe
+      const encodedUrl = encodeURI(fileName);
       try {
-        const res = await fetch(encodedUrl, { method: 'HEAD', cache: 'no-store' });
-        if (res.ok) {
-          window.location.href = encodedUrl;
-        } else {
-          showModal(num);
+        let res = await fetch(encodedUrl, { method: 'HEAD', cache: 'no-store' });
+        if (res.status === 405) {
+          res = await fetch(encodedUrl, { method: 'GET', cache: 'no-store' });
         }
-      } catch (err) {
-        showModal(num);
+        const exists = res.ok;
+        availabilityCache.set(fileName, exists);
+        return exists;
+      } catch (_) {
+        availabilityCache.set(fileName, false);
+        return false;
       }
     }
 
-    for (let i = 1; i <= 8; i++) {
-      const num = String(i).padStart(2, '0');
-      const fileName = `Guia Sesion ${num} interactiva.html`;
+    function renderCards(items, containerId) {
+      const container = document.getElementById(containerId);
+      const cardRefs = [];
 
-      const card = document.createElement('a');
-      card.className = `card p${i}`;
-      card.href = encodeURI(fileName);
-      card.innerHTML = `
-        <div>
-          <div class="card-top">
-            <div class="icon-box">${icons[i - 1]}</div>
-            <span class="session-num">${num} / 08</span>
+      for (const item of items) {
+        const card = document.createElement('a');
+        card.className = `card ${item.palette}`;
+        card.href = encodeURI(item.file);
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="icon-box">${item.icon}</div>
+              <span class="pill">${item.pill}</span>
+            </div>
+            <div class="card-title">${item.title}</div>
           </div>
-          <div class="card-title">Sesión ${num}</div>
-        </div>
-        <div class="card-footer">
-          <span>Abrir guía</span>
-          ${arrowIcon}
-        </div>
-      `;
+          <div class="card-footer">
+            <span class="cta-label">Verificar…</span>
+            ${arrowIcon}
+          </div>
+        `;
 
-      card.addEventListener('click', (e) => {
-        e.preventDefault();
-        openSession(num, fileName);
-      });
+        card.addEventListener('click', async (e) => {
+          e.preventDefault();
+          const exists = await checkFileExists(item.file);
+          if (exists) {
+            window.location.href = encodeURI(item.file);
+          } else {
+            showUnavailableModal(item.title, item.file);
+          }
+        });
 
-      grid.appendChild(card);
+        container.appendChild(card);
+        cardRefs.push({ item, card });
+      }
+
+      return cardRefs;
     }
+
+    async function syncAvailability(cardRefs, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      let availableCount = 0;
+
+      await Promise.all(
+        cardRefs.map(async ({ item, card }) => {
+          const exists = await checkFileExists(item.file);
+          const labelEl = card.querySelector('.cta-label');
+          if (exists) {
+            availableCount += 1;
+            card.classList.remove('is-missing');
+            labelEl.textContent = 'Abrir recurso';
+          } else {
+            card.classList.add('is-missing');
+            labelEl.textContent = 'No disponible';
+          }
+        })
+      );
+
+      statusEl.textContent = `${availableCount} de ${cardRefs.length} disponibles`;
+    }
+
+    const sessionCards = renderCards(sessionItems, 'sessionsGrid');
+    const projectCards = renderCards(projectItems, 'projectGrid');
+
+    syncAvailability(sessionCards, 'sessionsStatus');
+    syncAvailability(projectCards, 'projectStatus');
   </script>
 </body>
 </html>
