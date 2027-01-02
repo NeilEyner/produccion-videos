@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sesión 1 · Tu primer video educativo con IA (Claude gratuito)</title>
+<style>
+:root{--ink:#1f2937;--mut:#5b6472;--n:#17407e;--l:#e8eff9;--g:#e6f1e0;--y:#fff3cf;--bg:#f7f9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.w{max-width:920px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:clamp(24px,4.5vw,34px);margin:8px 0 4px;color:var(--n)}h2{margin:0 0 12px;font-size:21px;color:var(--n)}
+.sub{color:var(--mut);margin:0 0 22px}
+.c{background:#fff;border:1px solid #dde5f0;border-radius:14px;padding:22px;margin:0 0 18px}
+.k{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--n);color:#fff;font-weight:700;margin-right:8px;font-size:15px}
+a.b,button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--n);color:#fff;text-decoration:none;display:inline-block}
+button.s{background:var(--l);color:var(--n)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.g{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 4px;color:var(--n)}
+select,input{width:100%;font:inherit;padding:9px 11px;border:2px solid #cfdaea;border-radius:8px;background:#fff;color:var(--ink)}
+select:focus,input:focus{outline:3px solid var(--n);outline-offset:1px}
+pre{white-space:pre-wrap;background:#f1f5fb;border:1px dashed var(--n);border-radius:10px;padding:14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:14px 0;max-height:360px;overflow:auto}
+.t,.o,.e{border-radius:10px;padding:12px 14px;margin:12px 0;font-size:15px}.t{background:var(--g)}.o{background:var(--y)}.e{background:var(--l)}
+ol,ul{padding-left:22px}li{margin:6px 0}.r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+details{border:1px solid #dde5f0;border-radius:10px;padding:8px 14px;margin:8px 0;background:#fbfcfe}summary{cursor:pointer;font-weight:600;color:var(--n)}
+.hid{display:none}
+</style></head><body><div class="w">
+<h1>Tu primer video educativo con IA</h1>
+<p class="sub">Sesión 1 · Producción de videos educativos con IA. Elige opciones, copia el prompt y Claude (versión gratuita) creará la animación, la grabará y te dará el video para descargar.</p>
+
+<div class="c"><h2><span class="k">1</span>Antes de empezar</h2>
+<ul><li>Computadora con <b>Google Chrome</b> o <b>Microsoft Edge</b> actualizado.</li>
+<li>Una cuenta gratuita en Claude (puedes entrar con Google).</li></ul>
+<div class="r"><a class="b" href="https://claude.ai" target="_blank" rel="noopener">Abrir Claude</a></div>
+<div class="e"><b>¿Para qué sirve Claude?</b> Es un asistente de IA. Tú eliges las opciones y el prompt le indica qué hacer: diseñar el contenido, escribir el código de la animación y añadir un botón que graba el video. No necesitas programar.</div></div>
+
+<div class="c"><h2><span class="k">2</span>Elige las opciones de tu video</h2>
+<div class="r" style="margin-bottom:14px"><button class="s" id="rnd">Sorpréndeme (elige por mí)</button></div>
+<div class="g">
+<div><label for="area">Área</label><select id="area"></select></div>
+<div><label for="tema">Tema (una sola idea)</label><select id="tema"></select></div>
+<div id="otw" class="hid"><label for="otro">Escribe tu tema</label><input id="otro" placeholder="Ej.: Las fases de la mitosis"></div>
+<div><label for="pub">Público</label><select id="pub"><option>niños de primaria</option><option selected>estudiantes de secundaria</option><option>estudiantes universitarios</option><option>docentes</option></select></div>
+<div><label for="dur">Duración</label><select id="dur"><option value="8" selected>8 segundos (recomendado)</option><option value="12">12 segundos</option><option value="16">16 segundos</option></select></div>
+<div><label for="fmt">Formato</label><select id="fmt"><option value="h" selected>Horizontal 16:9 (clase, YouTube)</option><option value="v">Vertical 9:16 (celular, redes)</option><option value="q">Cuadrado 1:1</option></select></div>
+<div><label for="est">Estilo visual</label><select id="est"><option>amigable y colorido, formas redondeadas</option><option>pizarra verde oscuro con trazos blancos tipo tiza</option><option>minimalista geométrico, formas planas y mucho espacio libre</option><option>sobrio académico, diagramas limpios</option></select></div>
+<div><label for="pal">Paleta de colores</label><select id="pal"><option>azules y turquesa con acento amarillo</option><option>colores vivos y alegres</option><option>tonos cálidos (naranja, amarillo, rojo suave)</option><option>pastel suave</option><option>azul marino, gris y un acento naranja</option></select></div>
+<div><label for="mov">Movimiento</label><select id="mov"><option>suave y fluido</option><option>dinámico y enérgico</option><option>lento y calmado</option></select></div>
+<div><label for="txt">Texto en pantalla</label><select id="txt"><option>título y una frase clave redactados por Claude</option><option>solo el título</option></select></div>
+<div><label for="mus">Música de fondo</label><select id="mus"><option>suave y tranquila (acordes sostenidos, 70 BPM)</option><option>alegre y ligera (tono mayor, 100 BPM)</option><option>tecnológica (sintetizador suave, 90 BPM)</option><option>sin música</option></select></div>
+</div>
+<pre id="out"></pre>
+<div class="r"><button id="cp">Copiar prompt</button><a class="b" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir chat nuevo en Claude</a><span id="ok" style="color:#2e7d32;font-weight:700"></span></div>
+<div class="o"><b>Importante:</b> usa un <b>chat nuevo</b> y pega el prompt completo en un solo mensaje. Así cuidas tu cupo gratuito.</div></div>
+
+<div class="c"><h2><span class="k">3</span>Genera tu video en Claude</h2>
+<ol><li>Pega el prompt y envía. Claude abrirá un panel a la derecha (el <b>artefacto</b>). Si solo ves código, escribe: <i>«Entrégalo como artefacto HTML»</i>.</li>
+<li>En el artefacto pulsa <b>Vista previa</b> para ver tu animación.</li>
+<li>Pulsa <b>Generar video</b>. Se reproduce y se graba sola. <b>No cambies de pestaña</b> hasta que termine.</li>
+<li>Cuando aparezca el reproductor, pulsa <b>Descargar video</b>.</li></ol>
+<div class="t"><b>¿MP4 o WebM?</b> El navegador decide el formato. Chrome y Edge recientes suelen entregar MP4; si te da WebM, impórtalo en Clipchamp (clipchamp.com) y expórtalo en MP4.</div>
+<div class="o"><b>Qué incluye:</b> animación, textos en pantalla y música generada por el navegador. <b>No incluye voz</b>: la narración con ElevenLabs la haremos en la sesión 7.</div></div>
+
+<div class="c"><h2><span class="k">4</span>Si algo no funciona</h2>
+<details><summary>No se abre el panel del artefacto</summary><p>Escribe: «Entrégalo como artefacto HTML en un solo archivo». Si no aparece, revisa en Claude: Configuración → Capacidades y activa la creación de archivos.</p></details>
+<details><summary>Pantalla en blanco o mensaje de error</summary><p>Pulsa «Intentar corregir» si aparece. Si no, escribe: «No funciona, aparece este error: [pega el mensaje]. Corrígelo y entrégame el artefacto completo».</p></details>
+<details><summary>No se descarga el video</summary><p>Haz clic derecho sobre el reproductor y elige «Guardar video como». Si tampoco funciona, graba la pantalla mientras se reproduce: Windows <b>Win + G</b>, Mac <b>Cmd + Mayús + 5</b>, o Clipchamp → Grabar y crear → Pantalla.</p></details>
+<details><summary>El navegador dice que no puede grabar</summary><p>Usa Google Chrome o Microsoft Edge actualizados. Mientras tanto, la vista previa funciona y puedes grabar la pantalla.</p></details>
+<details><summary>Quiero cambiar algo</summary><p>Pide un solo cambio por mensaje y di qué no debe cambiar. Ej.: «Cambia la paleta a tonos cálidos. No cambies nada más».</p></details>
+<details><summary>Se acabó mi cupo gratuito</summary><p>Espera a que se reinicie, o abre gemini.google.com, activa Canvas y pega el mismo prompt.</p></details>
+<div class="e"><b>Recuerda:</b> verifica los datos que aparezcan en el video y no incluyas datos personales de nadie. Indica siempre que fue creado con ayuda de IA.</div></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const D={"Ciencias naturales":["El ciclo del agua","La fotosíntesis","Las fases de la Luna","Las capas de la Tierra"],
+"Matemática":["Cómo calcular un porcentaje","El teorema de Pitágoras","Qué es una fracción","El promedio (media aritmética)"],
+"Salud":["El lavado de manos paso a paso","La pirámide alimentaria","Higiene del sueño","La importancia de hidratarse"],
+"Tecnología":["Qué es una variable en programación","Cómo funciona internet","Qué es un algoritmo","Cómo crear una contraseña segura"],
+"Ciencias sociales":["Los puntos cardinales","Las partes de un mapa","Qué es la democracia","La Revolución Industrial en tres hitos"],
+"Economía":["Qué es la inflación","La oferta y la demanda","El ahorro y el interés","Cómo hacer un presupuesto personal"],
+"Lenguaje":["Sujeto y predicado","Los signos de puntuación","Qué es un sustantivo","Estructura de un párrafo"],
+"Medio ambiente":["Las tres R: reducir, reutilizar y reciclar","El efecto invernadero","La cadena alimenticia","Ahorro de energía en casa"]};
+const OTRO="Otro tema (escribir)";
+Object.keys(D).forEach(a=>$('area').add(new Option(a)));
+const OT="Otro (escribir)";
+$('area').add(new Option(OT));
+const CUSTOM={area:['Escribe tu área','Ej.: Historia del arte'],pub:['Escribe tu público','Ej.: adultos mayores'],est:['Describe tu estilo visual','Ej.: dibujo a mano alzada con trazos de lápiz'],pal:['Describe tu paleta','Ej.: verde bosque, beige y dorado'],mov:['Describe el movimiento','Ej.: rítmico, con rebotes suaves'],txt:['Describe el texto en pantalla','Ej.: título y tres palabras clave'],mus:['Describe la música','Ej.: folclórica andina con quena suave, 80 BPM']};
+Object.keys(CUSTOM).forEach(id=>{const sel=$(id);if(id!=='area')sel.add(new Option(OT));
+const i=document.createElement('input');i.id=id+'_o';i.className='hid';i.placeholder=CUSTOM[id][1];i.setAttribute('aria-label',CUSTOM[id][0]);i.style.marginTop='8px';
+sel.parentNode.appendChild(i);i.addEventListener('input',build)});
+function val(id){const sel=$(id);if(sel.value!==OT)return sel.value;return $(id+'_o').value.trim()||'[ESCRIBE: '+CUSTOM[id][0].toLowerCase().replace(/^(escribe|describe) /,'')+']'}
+function temas(){$('tema').innerHTML='';(D[$('area').value]||[]).concat(OTRO).forEach(t=>$('tema').add(new Option(t)));vis();build()}
+function vis(){$('otw').classList.toggle('hid',$('tema').value!==OTRO)}
+const F={h:['horizontal 16:9',1280,720],v:['vertical 9:16',720,1280],q:['cuadrado 1:1',1080,1080]};
+function build(){
+Object.keys(CUSTOM).forEach(id=>$(id+'_o').classList.toggle('hid',$(id).value!==OT));
+const tema=$('tema').value===OTRO?($('otro').value.trim()||'[ESCRIBE TU TEMA]'):$('tema').value;
+const d=+$('dur').value,f=F[$('fmt').value],e=d/4,mus=val('mus'),sm=mus.startsWith('sin');
+const sc=[0,1,2,3].map(i=>`${i*e}–${(i+1)*e} s`);
+$('out').textContent=
+`Actúa como un equipo experto en diseño instruccional, animación 2D y desarrollo front-end. Entrégame UN SOLO ARTEFACTO HTML que cree, grabe y me permita descargar un video educativo, sin que yo programe nada y sin hacerme preguntas.
+
+OBJETIVO
+Producir un video educativo animado en 2D de ${d} segundos que explique una sola idea a un público específico y que pueda descargarse como archivo de video desde el propio artefacto.
+
+DATOS DEL VIDEO
+- Área: ${val('area')}
+- Tema: ${tema}
+- Público: ${val('pub')}
+- Duración exacta: ${d} segundos
+- Formato: ${f[0]} (lienzo de ${f[1]}×${f[2]} píxeles)
+- Estilo visual: ${val('est')}
+- Paleta de colores: ${val('pal')}
+- Movimiento: ${val('mov')}
+- Texto en pantalla: ${val('txt')}
+- Música de fondo: ${mus}
+- Idioma: español, con tildes y ñ correctas.
+
+PASO 1 · DISEÑO DEL CONTENIDO (hazlo tú, sin pedirme confirmación)
+1) Define el aprendizaje esperado con un verbo de acción: «Al terminar, el espectador podrá…».
+2) Redacta un título de máximo 6 palabras${val('txt').startsWith('solo')?'':' y una frase clave de máximo 12 palabras'}.
+3) Divide el video en 4 escenas de igual duración (${sc.join(', ')}): (a) gancho visual que presenta el tema, (b) primera idea, (c) segunda idea o ejemplo cotidiano, (d) cierre con la idea para recordar.
+4) Usa solo información ampliamente conocida y verificable. No inventes cifras, fuentes ni datos; si dudas, usa una explicación general sin números.
+5) Dibuja con formas simples (círculos, rectángulos, flechas, curvas, íconos básicos). No uses personas reales, marcas, logotipos ni imágenes externas.
+
+PASO 2 · ESPECIFICACIONES TÉCNICAS (cúmplelas todas)
+1) Un único archivo HTML autónomo, sin librerías, fuentes, imágenes ni audios externos, y sin usar localStorage ni sessionStorage.
+2) Dibuja TODO en un <canvas> con la API 2D, a resolución fija ${f[1]}×${f[2]}, escalado con CSS (max-width:100%, manteniendo la proporción). No uses SVG ni animaciones CSS para el dibujo, porque no se pueden grabar.
+3) Crea una función draw(t) que dibuje el fotograma completo para el segundo t (0 ≤ t ≤ ${d}). Usa funciones de suavizado (easeInOut) en los movimientos y fundidos entre escenas. Mide el tiempo con performance.now(), no contando fotogramas. Al llegar a ${d} s mantiene el último fotograma.
+4) Texto sobre el canvas: fuente sans-serif, título de al menos el 6 % del alto, alto contraste con el fondo, márgenes de seguridad del 5 %, sin salirse del cuadro ni superponerse a los dibujos.
+5) Interfaz bajo el canvas, limpia y en español: botones «Vista previa», «Generar video» y «Reiniciar», una línea de estado y el aviso «Mantén esta pestaña visible mientras se graba».
+${sm?'6) Sin música: no uses audio y graba solo video.':`6) Música: genera con Web Audio API una pista instrumental simple en estilo «${mus}» (acordes con osciladores sine/triangle, bajo suave y pulso ligero), con volumen bajo (gain máximo 0,15), entrada gradual de 0,3 s y salida gradual de 1 s. Créala al hacer clic (gesto del usuario). Conéctala a ctx.destination para oírla y a un MediaStreamAudioDestinationNode para grabarla.`}
+7) Grabación: al pulsar «Generar video», reinicia, crea stream = canvas.captureStream(30)${sm?'':' y añade las pistas de audio del MediaStreamAudioDestinationNode'}. Elige el mimeType con MediaRecorder.isTypeSupported en este orden: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'. Usa videoBitsPerSecond de 6000000. Inicia recorder.start(), reproduce desde t=0 y detén la grabación 0,5 s después del final. Une los fragmentos en un Blob.
+8) Al terminar la grabación muestra un <video controls> con URL.createObjectURL, un botón «Descargar video» con nombre video_educativo.mp4 o video_educativo.webm según el formato realmente grabado, y un mensaje que indique el formato obtenido (si es WebM, sugiere convertirlo a MP4 con Clipchamp).
+9) Manejo de errores: si MediaRecorder o captureStream no existen, muestra «Este navegador no puede grabar. Usa Google Chrome o Microsoft Edge» y deja funcionando la vista previa. Si la descarga no funciona, el reproductor permite clic derecho → «Guardar video como». Deshabilita los botones mientras se graba, evita grabaciones simultáneas y usa try/catch con mensajes en español.
+
+CONTROL DE CALIDAD (revísalo internamente antes de responder)
+- Las 4 escenas aparecen en orden y la duración total es exactamente ${d} s.
+- Ningún texto o elemento queda cortado, encimado o fuera del lienzo.
+- El código está completo y no depende de nada externo.
+- El contenido es correcto, sencillo y adecuado para ${val('pub')}.
+
+ENTREGA
+Responde únicamente con el artefacto y, después, máximo 3 líneas de instrucciones de uso (Vista previa → Generar video → Descargar video). No me hagas preguntas ni me ofrezcas alternativas. Escribe el código completo, sin omitir partes ni dejar comentarios como «aquí va el resto».`}
+['area'].forEach(i=>$(i).addEventListener('change',temas));
+['tema'].forEach(i=>$(i).addEventListener('change',()=>{vis();build()}));
+['otro','pub','dur','fmt','est','pal','mov','txt','mus'].forEach(i=>$(i).addEventListener('input',build));
+const pick=id=>{const s=$(id);s.selectedIndex=Math.floor(Math.random()*(s.options.length-1))};
+$('rnd').onclick=()=>{pick('area');temas();const s=$('tema');s.selectedIndex=Math.floor(Math.random()*(s.options.length-1));vis();['pub','est','pal','mov','mus'].forEach(pick);build()};
+$('cp').onclick=async()=>{const t=$('out').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}
+$('ok').textContent='¡Copiado!';setTimeout(()=>$('ok').textContent='',2000)};
+temas();
+</script></body></html>
